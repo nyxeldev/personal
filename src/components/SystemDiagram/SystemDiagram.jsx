@@ -86,7 +86,11 @@ export default function SystemDiagram() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(motion.matches);
 
-    const evaluate = () => setUse3d(desktop.matches && hasWebGL());
+    const evaluate = () => {
+      const next = desktop.matches && hasWebGL();
+      setUse3d(next);
+      if (!next) setSceneReady(false);
+    };
     evaluate();
 
     desktop.addEventListener("change", evaluate);
