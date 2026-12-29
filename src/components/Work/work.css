@@ -61,6 +61,17 @@
   flex-shrink: 0;
 }
 
+.cs--stacked {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.cs__closed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 0;
+}
+
 /* ---------- ajratilgan topilma ---------- */
 .find {
   display: grid;

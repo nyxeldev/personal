@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, Github, Lock } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import Parallax from "@/components/ui/Parallax";
 import { PROOF } from "@/lib/projects";
@@ -20,6 +20,9 @@ export default function Work() {
   const stack = t("work.seasmp.stack");
   const details = t("work.seasmp.details");
   const next = t("work.seasmp.next");
+  const apHighlights = t("work.antiplagiat.highlights");
+  const apStack = t("work.antiplagiat.stack");
+  const apDetails = t("work.antiplagiat.details");
 
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
@@ -125,6 +128,66 @@ export default function Work() {
               ))}
             </ul>
           </details>
+        </Reveal>
+        <Reveal className="cs cs--stacked" id="antiplagiat">
+          <div className="cs__head">
+            <div>
+              <span className="cs__kicker mono">{t("work.antiplagiat.kicker")}</span>
+              <h3 className="cs__title">{t("work.antiplagiat.title")}</h3>
+              <p className="cs__sub">{t("work.antiplagiat.subtitle")}</p>
+              <p className="cs__meta mono">{t("work.antiplagiat.meta")}</p>
+            </div>
+            <div className="cs__aside">
+              <a
+                className="worklink"
+                href="https://antiplagiat.nyxeldev.pro"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("work.antiplagiat.liveDemo")}
+                <ArrowUpRight size={15} />
+              </a>
+              <span className="cs__meta cs__closed mono">
+                <Lock size={12} aria-hidden="true" />
+                {t("work.antiplagiat.closedSource")}
+              </span>
+            </div>
+          </div>
+          <div className="cs__highlights" aria-label="Project highlights">
+            {apHighlights.map((h) => (
+              <div key={h.k}>
+                <span className="mono">{h.k}</span>
+                <strong>{h.v}</strong>
+                <p>{h.p}</p>
+              </div>
+            ))}
+          </div>
+          <div className="cs__overview">
+            <div>
+              <span className="mono">{t("work.antiplagiat.problemLabel")}</span>
+              <p>{t("work.antiplagiat.problem")}</p>
+            </div>
+            <div>
+              <span className="mono">{t("work.antiplagiat.contributionLabel")}</span>
+              <p>{t("work.antiplagiat.contribution")}</p>
+            </div>
+          </div>
+          <div className="stackmap" aria-label="Antiplagiat service structure">
+            {apStack.map((row) => (
+              <div className="stackmap__row" key={row.tier}>
+                <span className="stackmap__tier mono">{row.tier}</span>
+                <span className="stackmap__cell">{row.text}</span>
+              </div>
+            ))}
+          </div>
+          <div className="cs__details">
+            {apDetails.map((d) => (
+              <section className="cs__detail" key={d.title}>
+                <h4>{d.title}</h4>
+                <p>{d.body}</p>
+              </section>
+            ))}
+          </div>
         </Reveal>
         <Reveal className="mini" id="ielts">
           <a

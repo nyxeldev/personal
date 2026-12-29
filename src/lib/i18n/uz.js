@@ -107,6 +107,49 @@ export const uz = {
       caption: "Jonli landing sahifa suratga olingan · 2026-yil oktyabr",
       imgAlt: "Part 1, Part 2 va Part 3 tanlovlari bilan IELTS Speaking Practice'ning jonli landing sahifasi",
     },
+    antiplagiat: {
+      kicker: "Oliy ta'lim · Hujjat yaxlitligi · Xavfsizlik",
+      title: "Antiplagiat",
+      subtitle: "Matn o'xshashligi va plagiatni aniqlash tizimi",
+      meta: "Yakka dasturchi · Production'da ishlamoqda · O'zbekiston xalqaro islom akademiyasi",
+      liveDemo: "Jonli demo",
+      closedSource: "Kod yopiq",
+      highlights: [
+        { k: "Ko'lam", v: "19 600 qator · 46 endpoint", p: "Next.js 16 frontend ortidagi FastAPI backend." },
+        { k: "Testlash", v: "327 ta test funksiya", p: "56 ta test klassida, backend xatti-harakatini qamrab oladi." },
+        { k: "Kirish nazorati", v: "5 ta rol darajasi", p: "Talaba, ustoz, kafedra mudiri, admin, super_admin." },
+      ],
+      problemLabel: "Muammo",
+      problem:
+        "Universitetga talaba va o'qituvchilar hujjatlarini umumiy korpus va tashqi manbalar bilan solishtirib tekshirish kerak, bunda har bir kafedra faqat o'z ishlarini ko'radi va har bir rol o'z darajasiga mos cheklovga ega bo'ladi.",
+      contributionLabel: "Mening hissam",
+      contribution:
+        "Butun tizimni yakka o'zim loyihalashtirdim va qurdim: FastAPI backend, rol va kafedraga asoslangan kirish modeli, qo'lda yozilgan PostgreSQL migratsiya tizimi, o'xshashlikni qidirish quvur liniyasi va to'rt tilli i18n bilan Next.js frontend.",
+      stack: [
+        { tier: "Backend", text: "Python · FastAPI · PostgreSQL (qo'lda yozilgan migratsiyalar)" },
+        { tier: "Frontend", text: "Next.js 16 · React 19 · TypeScript · next-intl" },
+        { tier: "Autentifikatsiya", text: "Session cookie · Argon2id · CSRF himoyasi" },
+        { tier: "Infratuzilma", text: "alwaysdata (backend) · Vercel (frontend)" },
+      ],
+      details: [
+        {
+          title: "Rol va kafedra bo'yicha chegaralangan",
+          body: "Har bir so'rov beshta rol darajasi va kafedraga tegishlilik bo'yicha tekshiriladi, shuning uchun kafedra mudiri boshqa kafedra ishlarini hech qachon ko'rmaydi va talaba xodimlarga xos sahifaga kira olmaydi.",
+        },
+        {
+          title: "Qo'lda yozilgan migratsiyalar",
+          body: "ORM yo'q. Har bir sxema o'zgarishi oddiy SQL migratsiya fayli bo'lib, ishga tushishdan oldin checksum bilan tekshiriladi — shunday qilib baza tarixi aniq va tekshiriluvchi bo'lib qoladi.",
+        },
+        {
+          title: "Tuzatilgan retrieval-ranking xatosi",
+          body: "Haqiqiy foydalanuvchi ma'lumotlarida to'liq matnli qidiruv reytingidagi ko'p uchraydigan \"shovqin\" so'zlar haqiqiy dublikat ishni bog'liq bo'lmagan natijalardan pastroqqa surib yuborgan edi. Men buni aniqladim, reytinglashni tuzatdim va xato sezilmasdan qaytmasligi uchun regression test qo'shdim.",
+        },
+        {
+          title: "To'rt til, jumladan RTL",
+          body: "next-intl orqali o'zbek, rus, ingliz va arab tillari, arab tili uchun to'liq o'ngdan-chapga (RTL) tartib qo'llab-quvvatlanadi.",
+        },
+      ],
+    },
   },
   dataStory: {
     sectionLabel: "Logistika tergovi",
@@ -334,6 +377,7 @@ export const uz = {
       about: "Men haqimda / yo'l",
       contact: "Aloqa",
       seasmp: "SEASMP · implementatsiya",
+      antiplagiat: "Antiplagiat · implementatsiya",
       ielts: "IELTS Speaking Practice — jonli demo",
       resume: "Rezyumeni ko'rish",
       github: "GitHub ↗ nyxeldev",

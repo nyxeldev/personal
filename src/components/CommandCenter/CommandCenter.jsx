@@ -70,6 +70,12 @@ export default function CommandCenter() {
         run: () => go("seasmp"),
       },
       {
+        id: "antiplagiat",
+        label: items_i18n.antiplagiat,
+        keywords: "project plagiarism university security",
+        run: () => go("antiplagiat"),
+      },
+      {
         id: "ielts",
         label: items_i18n.ielts,
         keywords: "project speaking",

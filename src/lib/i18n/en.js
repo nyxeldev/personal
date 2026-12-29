@@ -107,6 +107,49 @@ export const en = {
       caption: "Live landing-page capture · October 2026",
       imgAlt: "IELTS Speaking Practice live landing page with Part 1, Part 2 and Part 3 choices",
     },
+    antiplagiat: {
+      kicker: "Higher education · Document integrity · Security",
+      title: "Antiplagiat",
+      subtitle: "Plagiarism & document-similarity detection system",
+      meta: "Solo developer · In production · International Islamic Academy of Uzbekistan",
+      liveDemo: "Live demo",
+      closedSource: "Private repository",
+      highlights: [
+        { k: "Scale", v: "19,600 lines · 46 endpoints", p: "A FastAPI backend behind a Next.js 16 frontend." },
+        { k: "Testing", v: "327 test functions", p: "Across 56 test classes covering backend behavior." },
+        { k: "Access control", v: "5 role levels", p: "Student, instructor, department head, admin, super-admin." },
+      ],
+      problemLabel: "Problem",
+      problem:
+        "A university needs staff and students to check documents for overlap against a shared corpus and outside sources, with every department seeing only its own submissions and every role limited to what its position allows.",
+      contributionLabel: "My contribution",
+      contribution:
+        "I designed and built the whole system alone: the FastAPI backend, the role- and department-scoped access model, a hand-written PostgreSQL migration system, the similarity-search pipeline, and the Next.js frontend with four-language i18n.",
+      stack: [
+        { tier: "Backend", text: "Python · FastAPI · PostgreSQL (hand-written migrations)" },
+        { tier: "Frontend", text: "Next.js 16 · React 19 · TypeScript · next-intl" },
+        { tier: "Auth", text: "Session cookies · Argon2id · CSRF protection" },
+        { tier: "Infra", text: "alwaysdata (backend) · Vercel (frontend)" },
+      ],
+      details: [
+        {
+          title: "Scoped by role and department",
+          body: "Every request is checked against five role levels and department membership, so a department head never sees another department's submissions and a student never reaches a staff-only view.",
+        },
+        {
+          title: "Hand-written migrations",
+          body: "No ORM. Every schema change is a plain SQL migration file, verified against a checksum before it runs, so the database history stays exact and auditable.",
+        },
+        {
+          title: "A retrieval-ranking bug, fixed",
+          body: "On real user data, common filler words in the full-text search ranking pushed an actual duplicate submission below unrelated matches. I diagnosed it, fixed the ranking, and added a regression test so it can't silently come back.",
+        },
+        {
+          title: "Four languages, right-to-left included",
+          body: "Uzbek, Russian, English and Arabic through next-intl, with full right-to-left layout support for Arabic.",
+        },
+      ],
+    },
   },
   dataStory: {
     sectionLabel: "Logistics investigation",
@@ -334,6 +377,7 @@ export const en = {
       about: "About / trajectory",
       contact: "Contact",
       seasmp: "SEASMP · implementation",
+      antiplagiat: "Antiplagiat · implementation",
       ielts: "IELTS Speaking Practice — live demo",
       resume: "View résumé",
       github: "GitHub ↗ nyxeldev",
