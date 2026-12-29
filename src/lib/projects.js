@@ -1,7 +1,8 @@
-// Evidence checked against public source on 2026-10-08. Pin links so that
-// portfolio claims remain reviewable even when the projects change.
+// Evidence checked against public source on 2026-10-08 (SEASMP) and
+// 2026-12-30 (IELTS, after the mic recording + redesign rebuild). Pin links
+// so that portfolio claims remain reviewable even when the projects change.
 export const SEASMP_REVISION = "c2bded3aa5cb1464f6c908a004d9eee9b685cf99";
-export const IELTS_REVISION = "16a3e00b6275b2c621c6cc4fcef4fdd11a485d73";
+export const IELTS_REVISION = "56f70335b5a7764e2223bfa9a75f6148a87a2e20";
 export const seasmpSource = (path) =>
   `https://github.com/nyxeldev/seasmp/blob/${SEASMP_REVISION}/${path}`;
 export const ieltsSource = (path) =>

@@ -101,11 +101,11 @@ export const uz = {
     ielts: {
       kicker: "Frontend asosi",
       title: "IELTS Speaking Practice",
-      text: "Next.js amaliyot interfeysini va brauzerdagi nutq boshqaruvini men qurdim. Savollar tashqi API'dan keladi.",
+      text: "Next.js amaliyot interfeysini men qurdim, keyin haqiqiy mikrofon orqali ovoz yozish va uni qayta eshittirish imkoniyatini qo'shdim. Savollar tashqi API'dan keladi.",
       liveDemo: "Jonli demo",
       practiceImplementation: "Amaliyot implementatsiyasi",
-      caption: "Jonli landing sahifa suratga olingan · 2026-yil oktyabr",
-      imgAlt: "Part 1, Part 2 va Part 3 tanlovlari bilan IELTS Speaking Practice'ning jonli landing sahifasi",
+      caption: "Jonli landing sahifa suratga olingan · 2026-yil dekabr",
+      imgAlt: "Mikrofon belgisi va Part 1, Part 2, Part 3 tanlovlari bilan IELTS Speaking Practice'ning jonli landing sahifasi",
     },
     antiplagiat: {
       kicker: "Oliy ta'lim · Hujjat yaxlitligi · Xavfsizlik",

@@ -101,11 +101,11 @@ export const en = {
     ielts: {
       kicker: "Frontend foundation",
       title: "IELTS Speaking Practice",
-      text: "I built the Next.js practice interface and browser speech controls. Questions come from an external API.",
+      text: "I built the Next.js practice interface, then added real microphone recording and playback for spoken answers. Questions come from an external API.",
       liveDemo: "Live demo",
       practiceImplementation: "Practice implementation",
-      caption: "Live landing-page capture · October 2026",
-      imgAlt: "IELTS Speaking Practice live landing page with Part 1, Part 2 and Part 3 choices",
+      caption: "Live landing-page capture · December 2026",
+      imgAlt: "IELTS Speaking Practice live landing page with a microphone icon and Part 1, Part 2 and Part 3 choices",
     },
     antiplagiat: {
       kicker: "Higher education · Document integrity · Security",

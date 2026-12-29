@@ -222,7 +222,7 @@ export default function Work() {
         <Reveal className="mini" id="ielts">
           <a
             className="mini__media"
-            href="https://speakready.netlify.app"
+            href="https://speaking.nyxeldev.pro"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open IELTS Speaking Practice live demo"
@@ -266,7 +266,7 @@ export default function Work() {
             <div className="mini__links">
               <a
                 className="worklink"
-                href="https://speakready.netlify.app"
+                href="https://speaking.nyxeldev.pro"
                 target="_blank"
                 rel="noopener noreferrer"
               >
