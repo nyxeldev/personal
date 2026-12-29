@@ -114,6 +114,7 @@ export const uz = {
       meta: "Yakka dasturchi · Production'da ishlamoqda · O'zbekiston xalqaro islom akademiyasi",
       liveDemo: "Jonli demo",
       closedSource: "Kod yopiq",
+      imgAlt: "Antiplagiat tizimining jonli landing sahifasi, akademik halollik sarlavhasi va xodimlar uchun kirish paneli bilan",
       highlights: [
         { k: "Ko'lam", v: "19 600 qator · 46 endpoint", p: "Next.js 16 frontend ortidagi FastAPI backend." },
         { k: "Testlash", v: "327 ta test funksiya", p: "56 ta test klassida, backend xatti-harakatini qamrab oladi." },

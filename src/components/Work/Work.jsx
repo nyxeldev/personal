@@ -153,6 +153,36 @@ export default function Work() {
               </span>
             </div>
           </div>
+          <a
+            className="cs__media"
+            href="https://antiplagiat.nyxeldev.pro"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("work.antiplagiat.imgAlt")}
+          >
+            <div className="mini__frame" aria-hidden="true">
+              <span className="mini__frame-dot" />
+              <span className="mini__frame-dot" />
+              <span className="mini__frame-dot" />
+            </div>
+            <div className="cs__media-crop">
+              <picture>
+                <source
+                  srcSet="/images/antiplagiat-640.webp 640w, /images/antiplagiat-1100.webp 1100w"
+                  sizes="(max-width: 960px) 94vw, 1040px"
+                  type="image/webp"
+                />
+                <img
+                  src="/images/antiplagiat-1100.webp"
+                  width="1100"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  alt={t("work.antiplagiat.imgAlt")}
+                />
+              </picture>
+            </div>
+          </a>
           <div className="cs__highlights" aria-label="Project highlights">
             {apHighlights.map((h) => (
               <div key={h.k}>

@@ -114,6 +114,7 @@ export const en = {
       meta: "Solo developer · In production · International Islamic Academy of Uzbekistan",
       liveDemo: "Live demo",
       closedSource: "Private repository",
+      imgAlt: "Antiplagiat live landing page, with its academic-integrity headline and the staff sign-in panel",
       highlights: [
         { k: "Scale", v: "19,600 lines · 46 endpoints", p: "A FastAPI backend behind a Next.js 16 frontend." },
         { k: "Testing", v: "327 test functions", p: "Across 56 test classes covering backend behavior." },
