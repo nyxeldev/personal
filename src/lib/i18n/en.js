@@ -42,6 +42,7 @@ export const en = {
     sectionLabel: "Selected work",
     heading: "Systems, with the details.",
     intro: "What I built, why it works this way, and where it goes next.",
+    viewProject: "View project",
     seasmp: {
       kicker: "Education · Analytics · Security",
       title: "SEASMP",

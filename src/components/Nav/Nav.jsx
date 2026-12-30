@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, X, Search } from "lucide-react";
 import usePlatformKey from "@/hooks/usePlatformKey";
 import Magnetic from "@/components/ui/Magnetic";
@@ -12,7 +13,12 @@ const LINK_IDS = ["work", "data", "decisions", "build", "experience", "about", "
 export default function Nav() {
   const { modKey } = usePlatformKey();
   const { lang, setLang, t } = useLanguage();
-  const LINKS = LINK_IDS.map((id) => ({ id, label: t(`nav.links.${id}`) }));
+  const isHome = usePathname() === "/";
+  const LINKS = LINK_IDS.map((id) => ({
+    id,
+    label: t(`nav.links.${id}`),
+    href: isHome ? `#${id}` : `/#${id}`,
+  }));
   const langIndex = LANGUAGES.indexOf(lang);
   const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
@@ -71,7 +77,7 @@ export default function Nav() {
     <>
       <header className={`nav ${stuck ? "is-stuck" : ""}`}>
         <div className="nav__inner">
-          <a href="#top" className="nav__mark" aria-label={t("nav.home")}>
+          <a href={isHome ? "#top" : "/"} className="nav__mark" aria-label={t("nav.home")}>
             <span className="nav__mark-glyph" aria-hidden="true">NX</span>
             <span className="nav__mark-text">NYXELDEV</span>
           </a>
@@ -79,7 +85,7 @@ export default function Nav() {
             {LINKS.map((l) => (
               <a
                 key={l.id}
-                href={`#${l.id}`}
+                href={l.href}
                 className={`nav__link ${active === l.id ? "is-active" : ""}`}
                 aria-current={active === l.id ? "location" : undefined}
               >
@@ -172,7 +178,7 @@ export default function Nav() {
           {LINKS.map((l, i) => (
             <a
               key={l.id}
-              href={`#${l.id}`}
+              href={l.href}
               className="sheet__link"
               onClick={() => jump(l.id)}
             >
@@ -219,7 +225,7 @@ export default function Nav() {
       <noscript>
         <nav className="nojs-nav" aria-label="Sections">
           {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`}>
+            <a key={l.id} href={l.href}>
               {l.label}
             </a>
           ))}

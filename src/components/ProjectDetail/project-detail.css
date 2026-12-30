@@ -1,0 +1,21 @@
+.project-detail {
+  padding-top: clamp(7rem, 12vh, 10rem);
+  padding-bottom: var(--sec-y);
+}
+
+.project-detail__back {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.cs__media-crop--tall {
+  aspect-ratio: 1100 / 688;
+}
+
+.project-detail__body {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.project-detail__text {
+  max-width: 68ch;
+  margin-top: 0;
+}

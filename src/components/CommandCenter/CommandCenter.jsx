@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import usePlatformKey from "@/hooks/usePlatformKey";
 import { SITE } from "@/lib/site";
@@ -15,6 +16,7 @@ const fold = (value) =>
 export default function CommandCenter() {
   const { modKey } = usePlatformKey();
   const { t } = useLanguage();
+  const router = useRouter();
   const items_i18n = t("commandCenter.items");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -30,6 +32,10 @@ export default function CommandCenter() {
   const go = useCallback(
     (id) => {
       close();
+      if (!document.getElementById(id)) {
+        window.location.href = `/#${id}`;
+        return;
+      }
       requestAnimationFrame(() => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -53,6 +59,13 @@ export default function CommandCenter() {
     },
     [close],
   );
+  const goToProject = useCallback(
+    (slug) => {
+      close();
+      router.push(`/projects/${slug}`);
+    },
+    [close, router],
+  );
   const items = useMemo(
     () => [
       ...["work", "data", "decisions", "build", "experience", "about", "contact"].map(
@@ -73,13 +86,13 @@ export default function CommandCenter() {
         id: "antiplagiat",
         label: items_i18n.antiplagiat,
         keywords: "project plagiarism university security",
-        run: () => go("antiplagiat"),
+        run: () => goToProject("antiplagiat"),
       },
       {
         id: "ielts",
         label: items_i18n.ielts,
         keywords: "project speaking",
-        run: () => openUrl("https://speakready.netlify.app"),
+        run: () => goToProject("ielts"),
       },
       {
         id: "resume",
@@ -109,7 +122,7 @@ export default function CommandCenter() {
         },
       },
     ],
-    [go, openUrl, close, items_i18n],
+    [go, openUrl, goToProject, close, items_i18n],
   );
   const results = useMemo(
     () =>

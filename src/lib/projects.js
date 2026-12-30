@@ -22,3 +22,32 @@ export const PROOF = {
   frontend: seasmpSource("apps/web/package.json"),
   ielts: ieltsSource("src/app/part/[part]/page.jsx"),
 };
+
+export const PROJECT_SLUGS = ["antiplagiat", "ielts"];
+
+export const PROJECT_IMAGES = {
+  antiplagiat: {
+    src1100: "/images/antiplagiat-1100.webp",
+    src640: "/images/antiplagiat-640.webp",
+    width: 1100,
+    height: 480,
+  },
+  ielts: {
+    src1100: "/images/ielts-1100.webp",
+    src640: "/images/ielts-640.webp",
+    width: 1100,
+    height: 688,
+  },
+};
+
+export const PROJECT_LINKS = {
+  antiplagiat: {
+    liveDemo: "https://antiplagiat.nyxeldev.pro",
+    closedSource: true,
+  },
+  ielts: {
+    liveDemo: "https://speaking.nyxeldev.pro",
+    source: PROOF.ielts,
+    tech: ["Next.js", "React", "Ant Design", "REST API"],
+  },
+};

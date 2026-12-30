@@ -40,6 +40,7 @@ export const uz = {
   },
   work: {
     sectionLabel: "Tanlangan ishlar",
+    viewProject: "Loyihani ko'rish",
     heading: "Tizimlar — barcha detallari bilan.",
     intro: "Nima qurdim, nega aynan shunday ishlaydi va keyin nima bo'ladi.",
     seasmp: {

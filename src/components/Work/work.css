@@ -455,6 +455,98 @@
 }
 
 .work__intro { margin-bottom: 3rem; }
+
+/* ---------- loyiha kartalari (kichraytirilgan, batafsil sahifaga olib boradi) ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.project-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-raise);
+  overflow: hidden;
+  transition:
+    border-color var(--d-fast) var(--e-io),
+    transform var(--d-fast) var(--e-io);
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: var(--accent-line);
+  transform: translateY(-3px);
+}
+
+.project-card__media {
+  aspect-ratio: 1100 / 680;
+  overflow: hidden;
+  background: var(--bg-sunk);
+  border-bottom: 1px solid var(--line);
+}
+
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: filter 0.6s var(--e-out);
+}
+
+.project-card:hover .project-card__media img {
+  filter: saturate(1.08) contrast(1.02);
+}
+
+.project-card__body {
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.project-card__kicker {
+  display: block;
+  color: var(--accent);
+  font-size: var(--t-xs);
+  margin-bottom: 0.5rem;
+}
+
+.project-card__title {
+  font-size: var(--t-h3);
+  letter-spacing: -0.03em;
+}
+
+.project-card__blurb {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  font-size: var(--t-sm);
+  color: var(--ink-3);
+  transition: color var(--d-fast) var(--e-io);
+}
+
+.project-card:hover .project-card__cta {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .cs__highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-bottom: 1px solid var(--line); }
 .cs__highlights > div { padding: clamp(1.25rem,3vw,2.5rem); }
 .cs__highlights > div + div { border-left: 1px solid var(--line); }

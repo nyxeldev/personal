@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import BuildLog from "./BuildLog";
 import useLanguage from "@/hooks/useLanguage";
@@ -14,6 +15,7 @@ const HREFS = {
 
 export default function Footer() {
   const { t } = useLanguage();
+  const isHome = usePathname() === "/";
   const year = new Date().getFullYear();
   const links = t("footer.links");
 
@@ -41,7 +43,11 @@ export default function Footer() {
           ))}
         </nav>
 
-        <a href="#top" className="foot__top" aria-label={t("footer.backToTop")}>
+        <a
+          href={isHome ? "#top" : "/"}
+          className="foot__top"
+          aria-label={t("footer.backToTop")}
+        >
           <ArrowUp size={15} strokeWidth={1.8} />
         </a>
       </div>

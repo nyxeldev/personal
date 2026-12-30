@@ -1,8 +1,8 @@
 "use client";
-import { ArrowUpRight, Github, Lock } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-import Parallax from "@/components/ui/Parallax";
-import { PROOF } from "@/lib/projects";
+import ProjectCard from "./ProjectCard";
+import { PROOF, PROJECT_IMAGES } from "@/lib/projects";
 import useLanguage from "@/hooks/useLanguage";
 import "./work.css";
 
@@ -20,9 +20,6 @@ export default function Work() {
   const stack = t("work.seasmp.stack");
   const details = t("work.seasmp.details");
   const next = t("work.seasmp.next");
-  const apHighlights = t("work.antiplagiat.highlights");
-  const apStack = t("work.antiplagiat.stack");
-  const apDetails = t("work.antiplagiat.details");
 
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
@@ -129,163 +126,28 @@ export default function Work() {
             </ul>
           </details>
         </Reveal>
-        <Reveal className="cs cs--stacked" id="antiplagiat">
-          <div className="cs__head">
-            <div>
-              <span className="cs__kicker mono">{t("work.antiplagiat.kicker")}</span>
-              <h3 className="cs__title">{t("work.antiplagiat.title")}</h3>
-              <p className="cs__sub">{t("work.antiplagiat.subtitle")}</p>
-              <p className="cs__meta mono">{t("work.antiplagiat.meta")}</p>
-            </div>
-            <div className="cs__aside">
-              <a
-                className="worklink"
-                href="https://antiplagiat.nyxeldev.pro"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("work.antiplagiat.liveDemo")}
-                <ArrowUpRight size={15} />
-              </a>
-              <span className="cs__meta cs__closed mono">
-                <Lock size={12} aria-hidden="true" />
-                {t("work.antiplagiat.closedSource")}
-              </span>
-            </div>
-          </div>
-          <a
-            className="cs__media"
-            href="https://antiplagiat.nyxeldev.pro"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("work.antiplagiat.imgAlt")}
-          >
-            <div className="mini__frame" aria-hidden="true">
-              <span className="mini__frame-dot" />
-              <span className="mini__frame-dot" />
-              <span className="mini__frame-dot" />
-            </div>
-            <div className="cs__media-crop">
-              <picture>
-                <source
-                  srcSet="/images/antiplagiat-640.webp 640w, /images/antiplagiat-1100.webp 1100w"
-                  sizes="(max-width: 960px) 94vw, 1040px"
-                  type="image/webp"
-                />
-                <img
-                  src="/images/antiplagiat-1100.webp"
-                  width="1100"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                  alt={t("work.antiplagiat.imgAlt")}
-                />
-              </picture>
-            </div>
-          </a>
-          <div className="cs__highlights" aria-label="Project highlights">
-            {apHighlights.map((h) => (
-              <div key={h.k}>
-                <span className="mono">{h.k}</span>
-                <strong>{h.v}</strong>
-                <p>{h.p}</p>
-              </div>
-            ))}
-          </div>
-          <div className="cs__overview">
-            <div>
-              <span className="mono">{t("work.antiplagiat.problemLabel")}</span>
-              <p>{t("work.antiplagiat.problem")}</p>
-            </div>
-            <div>
-              <span className="mono">{t("work.antiplagiat.contributionLabel")}</span>
-              <p>{t("work.antiplagiat.contribution")}</p>
-            </div>
-          </div>
-          <div className="stackmap" aria-label="Antiplagiat service structure">
-            {apStack.map((row) => (
-              <div className="stackmap__row" key={row.tier}>
-                <span className="stackmap__tier mono">{row.tier}</span>
-                <span className="stackmap__cell">{row.text}</span>
-              </div>
-            ))}
-          </div>
-          <div className="cs__details">
-            {apDetails.map((d) => (
-              <section className="cs__detail" key={d.title}>
-                <h4>{d.title}</h4>
-                <p>{d.body}</p>
-              </section>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal className="mini" id="ielts">
-          <a
-            className="mini__media"
-            href="https://speaking.nyxeldev.pro"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open IELTS Speaking Practice live demo"
-          >
-            <div className="mini__frame" aria-hidden="true">
-              <span className="mini__frame-dot" />
-              <span className="mini__frame-dot" />
-              <span className="mini__frame-dot" />
-            </div>
-            <div className="mini__media-crop">
-              <Parallax amount={26}>
-                <picture>
-                  <source
-                    srcSet="/images/ielts-640.webp 640w, /images/ielts-1100.webp 1100w"
-                    sizes="(max-width: 920px) 90vw, 40vw"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/images/ielts-1100.webp"
-                    width="1100"
-                    height="688"
-                    loading="lazy"
-                    decoding="async"
-                    alt={t("work.ielts.imgAlt")}
-                  />
-                </picture>
-              </Parallax>
-            </div>
-          </a>
-          <div className="mini__body">
-            <span className="cs__kicker mono">{t("work.ielts.kicker")}</span>
-            <h3 className="mini__title">{t("work.ielts.title")}</h3>
-            <p className="mini__text">{t("work.ielts.text")}</p>
-            <div className="mini__chips">
-              {["Next.js", "React", "Ant Design", "REST API"].map((tag) => (
-                <span className="chip" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <div className="mini__links">
-              <a
-                className="worklink"
-                href="https://speaking.nyxeldev.pro"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("work.ielts.liveDemo")}
-                <ArrowUpRight size={15} />
-              </a>
-              <a
-                className="worklink"
-                href={PROOF.ielts}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("work.ielts.practiceImplementation")}
-                <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <p className="mini__caption">{t("work.ielts.caption")}</p>
-          </div>
-        </Reveal>
+        <div className="project-grid">
+          <Reveal id="antiplagiat">
+            <ProjectCard
+              slug="antiplagiat"
+              kicker={t("work.antiplagiat.kicker")}
+              title={t("work.antiplagiat.title")}
+              blurb={t("work.antiplagiat.subtitle")}
+              imgAlt={t("work.antiplagiat.imgAlt")}
+              image={PROJECT_IMAGES.antiplagiat}
+            />
+          </Reveal>
+          <Reveal id="ielts">
+            <ProjectCard
+              slug="ielts"
+              kicker={t("work.ielts.kicker")}
+              title={t("work.ielts.title")}
+              blurb={t("work.ielts.text")}
+              imgAlt={t("work.ielts.imgAlt")}
+              image={PROJECT_IMAGES.ielts}
+            />
+          </Reveal>
+        </div>
       </div>
     </section>
   );
