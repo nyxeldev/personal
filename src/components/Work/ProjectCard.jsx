@@ -9,21 +9,28 @@ export default function ProjectCard({ slug, kicker, title, blurb, imgAlt, image 
   return (
     <Link href={`/projects/${slug}`} className="project-card">
       <div className="project-card__media">
-        <picture>
-          <source
-            srcSet={`${image.src640} 640w, ${image.src1100} 1100w`}
-            sizes="(max-width: 760px) 94vw, 46vw"
-            type="image/webp"
-          />
-          <img
-            src={image.src1100}
-            width={image.width}
-            height={image.height}
-            loading="lazy"
-            decoding="async"
-            alt={imgAlt}
-          />
-        </picture>
+        <div className="project-card__frame" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="project-card__shot">
+          <picture>
+            <source
+              srcSet={`${image.src640} 640w, ${image.src1100} 1100w`}
+              sizes="(max-width: 760px) 94vw, 46vw"
+              type="image/webp"
+            />
+            <img
+              src={image.src1100}
+              width={image.width}
+              height={image.height}
+              loading="lazy"
+              decoding="async"
+              alt={imgAlt}
+            />
+          </picture>
+        </div>
       </div>
       <div className="project-card__body">
         <span className="project-card__kicker mono">{kicker}</span>

@@ -73,28 +73,35 @@
 }
 
 .cs__media {
-  display: block;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   border-bottom: 1px solid var(--line);
-  background: var(--bg-sunk);
+  background: linear-gradient(165deg, var(--bg-sunk), var(--bg-raise));
 }
 
 .cs__media-crop {
   aspect-ratio: 1100 / 480;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .cs__media-crop img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
   display: block;
-  transition: filter 0.6s var(--e-out);
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.55);
+  transition: transform 0.5s var(--e-out);
 }
 
 .cs__media:hover .cs__media-crop img {
-  filter: saturate(1.08) contrast(1.02);
+  transform: translateY(-3px);
 }
 
 /* ---------- ajratilgan topilma ---------- */
@@ -482,23 +489,53 @@
 }
 
 .project-card__media {
-  aspect-ratio: 1100 / 680;
-  overflow: hidden;
-  background: var(--bg-sunk);
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 2;
+  background: linear-gradient(165deg, var(--bg-sunk), var(--bg-raise));
   border-bottom: 1px solid var(--line);
 }
 
-.project-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-  transition: filter 0.6s var(--e-out);
+.project-card__frame {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.75rem;
+  padding-inline: 0.85rem;
+  flex-shrink: 0;
 }
 
-.project-card:hover .project-card__media img {
-  filter: saturate(1.08) contrast(1.02);
+.project-card__frame span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-2);
+}
+
+.project-card__shot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.1rem 1.1rem;
+}
+
+.project-card__shot img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.55);
+  transition: transform 0.5s var(--e-out);
+}
+
+.project-card:hover .project-card__shot img {
+  transform: translateY(-3px);
 }
 
 .project-card__body {
