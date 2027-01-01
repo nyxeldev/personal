@@ -479,13 +479,22 @@
   overflow: hidden;
   transition:
     border-color var(--d-fast) var(--e-io),
-    transform var(--d-fast) var(--e-io);
+    transform 0.4s var(--e-out),
+    box-shadow 0.4s var(--e-out);
 }
 
 .project-card:hover,
 .project-card:focus-visible {
   border-color: var(--accent-line);
   transform: translateY(-3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover,
+  .project-card:focus-visible {
+    transform: translateY(-7px);
+    box-shadow: 0 30px 54px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--accent-wash);
+  }
 }
 
 .project-card__media {
@@ -538,6 +547,12 @@
   transform: translateY(-3px);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-card__shot img {
+    transform: translateY(-5px) scale(1.025);
+  }
+}
+
 .project-card__body {
   padding: clamp(1.1rem, 2.5vw, 1.5rem);
 }
@@ -575,8 +590,18 @@
   transition: color var(--d-fast) var(--e-io);
 }
 
+.project-card__cta svg {
+  transition: transform 0.3s var(--e-out);
+}
+
 .project-card:hover .project-card__cta {
   color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-card__cta svg {
+    transform: translate(3px, -3px);
+  }
 }
 
 @media (max-width: 760px) {
