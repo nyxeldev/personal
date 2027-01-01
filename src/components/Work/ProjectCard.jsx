@@ -3,11 +3,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import useLanguage from "@/hooks/useLanguage";
 
-export default function ProjectCard({ slug, kicker, title, blurb, imgAlt, image }) {
+export function ProjectCardContent({ kicker, title, blurb, imgAlt, image }) {
   const { t } = useLanguage();
 
   return (
-    <Link href={`/projects/${slug}`} className="project-card">
+    <>
       <div className="project-card__media">
         <div className="project-card__frame" aria-hidden="true">
           <span />
@@ -41,6 +41,14 @@ export default function ProjectCard({ slug, kicker, title, blurb, imgAlt, image 
           <ArrowUpRight size={14} />
         </span>
       </div>
+    </>
+  );
+}
+
+export default function ProjectCard({ slug, ...content }) {
+  return (
+    <Link href={`/projects/${slug}`} className="project-card">
+      <ProjectCardContent {...content} />
     </Link>
   );
 }

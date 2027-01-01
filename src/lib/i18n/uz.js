@@ -41,6 +41,7 @@ export const uz = {
   work: {
     sectionLabel: "Tanlangan ishlar",
     viewProject: "Loyihani ko'rish",
+    carouselHint: "Ko'proq ko'rish uchun suring",
     heading: "Tizimlar — barcha detallari bilan.",
     intro: "Nima qurdim, nega aynan shunday ishlaydi va keyin nima bo'ladi.",
     seasmp: {

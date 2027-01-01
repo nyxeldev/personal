@@ -2,8 +2,10 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import ProjectCard from "./ProjectCard";
+import ProjectCarousel from "./ProjectCarousel";
 import { PROOF, PROJECT_IMAGES } from "@/lib/projects";
 import useLanguage from "@/hooks/useLanguage";
+import useMediaQuery from "@/hooks/useMediaQuery";
 import "./work.css";
 
 const DETAIL_IDS = [
@@ -16,10 +18,30 @@ const DETAIL_PROOFS = [PROOF.analytics, PROOF.attendance, PROOF.retraining, PROO
 
 export default function Work() {
   const { t } = useLanguage();
+  const isMobile = useMediaQuery("(max-width: 760px)");
   const highlights = t("work.seasmp.highlights");
   const stack = t("work.seasmp.stack");
   const details = t("work.seasmp.details");
   const next = t("work.seasmp.next");
+
+  const projects = [
+    {
+      slug: "antiplagiat",
+      kicker: t("work.antiplagiat.kicker"),
+      title: t("work.antiplagiat.title"),
+      blurb: t("work.antiplagiat.subtitle"),
+      imgAlt: t("work.antiplagiat.imgAlt"),
+      image: PROJECT_IMAGES.antiplagiat,
+    },
+    {
+      slug: "ielts",
+      kicker: t("work.ielts.kicker"),
+      title: t("work.ielts.title"),
+      blurb: t("work.ielts.text"),
+      imgAlt: t("work.ielts.imgAlt"),
+      image: PROJECT_IMAGES.ielts,
+    },
+  ];
 
   return (
     <section className="section work" id="work" aria-labelledby="work-title">
@@ -126,28 +148,17 @@ export default function Work() {
             </ul>
           </details>
         </Reveal>
-        <div className="project-grid">
-          <Reveal id="antiplagiat">
-            <ProjectCard
-              slug="antiplagiat"
-              kicker={t("work.antiplagiat.kicker")}
-              title={t("work.antiplagiat.title")}
-              blurb={t("work.antiplagiat.subtitle")}
-              imgAlt={t("work.antiplagiat.imgAlt")}
-              image={PROJECT_IMAGES.antiplagiat}
-            />
-          </Reveal>
-          <Reveal id="ielts">
-            <ProjectCard
-              slug="ielts"
-              kicker={t("work.ielts.kicker")}
-              title={t("work.ielts.title")}
-              blurb={t("work.ielts.text")}
-              imgAlt={t("work.ielts.imgAlt")}
-              image={PROJECT_IMAGES.ielts}
-            />
-          </Reveal>
-        </div>
+        {isMobile ? (
+          <ProjectCarousel projects={projects} />
+        ) : (
+          <div className="project-grid">
+            {projects.map((p) => (
+              <Reveal key={p.slug} id={p.slug}>
+                <ProjectCard {...p} />
+              </Reveal>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

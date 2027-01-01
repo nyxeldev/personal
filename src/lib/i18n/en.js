@@ -43,6 +43,7 @@ export const en = {
     heading: "Systems, with the details.",
     intro: "What I built, why it works this way, and where it goes next.",
     viewProject: "View project",
+    carouselHint: "Swipe to browse",
     seasmp: {
       kicker: "Education · Analytics · Security",
       title: "SEASMP",

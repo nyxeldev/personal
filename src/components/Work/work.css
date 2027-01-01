@@ -584,6 +584,68 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- mobil svipe-karusel (orderni aylanadigan karta stacki) ---------- */
+.carousel {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  outline: none;
+}
+
+.carousel__stack {
+  display: grid;
+}
+
+.carousel__slot {
+  grid-area: 1 / 1;
+}
+
+.carousel__slot--depth-0 { z-index: 4; }
+.carousel__slot--depth-1 { z-index: 3; }
+.carousel__slot--depth-2 { z-index: 2; }
+.carousel__slot--depth-3 { z-index: 1; }
+
+.carousel__card {
+  display: block;
+  touch-action: pan-y;
+  will-change: transform;
+  user-select: none;
+  cursor: grab;
+}
+
+.carousel__card:active {
+  cursor: grabbing;
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.carousel__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--line-2);
+  transition: background var(--d-fast) var(--e-io), transform var(--d-fast) var(--e-io);
+}
+
+.carousel__dot.is-active {
+  background: var(--accent);
+  transform: scale(1.4);
+}
+
+.carousel__hint {
+  text-align: center;
+  color: var(--ink-4);
+  font-size: var(--t-xs);
+  margin-top: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
 .cs__highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-bottom: 1px solid var(--line); }
 .cs__highlights > div { padding: clamp(1.25rem,3vw,2.5rem); }
 .cs__highlights > div + div { border-left: 1px solid var(--line); }
